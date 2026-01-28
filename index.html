@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ポケモン身長体重検索</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h2>ポケモン検索</h2>
+
+  <input id="height" type="number" step="0.01" placeholder="身長(m)">
+  <input id="weight" type="number" step="0.1" placeholder="体重(kg)">
+  <button onclick="search()">検索</button>
+
+  <div id="result"></div>
+
+  <script>
+    const data = [
+      {name:"ピカチュウ", height:0.4, weight:6.0},
+      {name:"イーブイ", height:0.3, weight:6.5},
+      {name:"カビゴン", height:2.1, weight:460.0}
+    ];
+
+    function search(){
+      const h = Number(height.value);
+      const w = Number(weight.value);
+
+      const r = data.filter(p =>
+        Math.abs(p.height - h) < 0.2 &&
+        Math.abs(p.weight - w) < 5
+      );
+
+      result.innerHTML = r.length
+        ? r.map(p=>`${p.name} (${p.height}m ${p.weight}kg)`).join("<br>")
+        : "該当なし";
+    }
+  </script>
+</body>
+</html>
